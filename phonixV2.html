@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phonix Cool - Coder & Music Creator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: #f8f8f8;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #000;
+            letter-spacing: 3px;
+        }
+
+        nav a {
+            color: #1a1a1a;
+            text-decoration: none;
+            margin-left: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #000;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 85vh;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            border-bottom: 2px solid #000;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            color: #000;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.2;
+            animation: slideInDown 0.8s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideInUp 0.8s ease 0.2s both;
+            font-weight: 300;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideInUp 0.8s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: 2px solid #000;
+            border-radius: 0px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: #000;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #fff;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: #000;
+        }
+
+        .btn-secondary:hover {
+            background: #000;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Section */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 2px solid #000;
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #000;
+            font-weight: 900;
+            letter-spacing: -1px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            background: #fff;
+            padding: 1.5rem;
+            border: 2px solid #000;
+            border-radius: 0px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .skill-item:nth-child(1) { animation-delay: 0.3s; }
+        .skill-item:nth-child(2) { animation-delay: 0.4s; }
+        .skill-item:nth-child(3) { animation-delay: 0.5s; }
+        .skill-item:nth-child(4) { animation-delay: 0.6s; }
+
+        .skill-item:hover {
+            background: #000;
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .skill-item h3 {
+            color: #000;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .skill-item:hover h3 {
+            color: #fff;
+        }
+
+        .skill-item p {
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 0px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.2s; }
+        .project-card:nth-child(2) { animation-delay: 0.3s; }
+        .project-card:nth-child(3) { animation-delay: 0.4s; }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .project-card:hover::before {
+            left: 0;
+        }
+
+        .project-card h3 {
+            color: #000;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: color 0.4s ease;
+        }
+
+        .project-card:hover h3 {
+            color: #fff;
+        }
+
+        .project-card p {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            transition: color 0.4s ease;
+        }
+
+        .project-card:hover p {
+            color: #e0e0e0;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-card:hover .project-link {
+            color: #fff;
+        }
+
+        .icon-placeholder {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-placeholder svg {
+            width: 50px;
+            height: 50px;
+            fill: #000;
+            transition: fill 0.4s ease;
+        }
+
+        .project-card:hover .icon-placeholder svg {
+            fill: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8f8f8;
+            border-top: 2px solid #000;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 0px;
+            color: #000;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .social-links a:hover {
+            background: #000;
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .social-links svg {
+            width: 24px;
+            height: 24px;
+            fill: #000;
+            transition: fill 0.3s ease;
+        }
+
+        .social-links a:hover svg {
+            fill: #fff;
+        }
+
+        .footer-text {
+            color: #666;
+            margin-top: 2rem;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                margin-left: 1.5rem;
+                font-size: 0.85rem;
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">PHONIX</div>
+        <div>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Phonix Cool</h1>
+            <p>Coder & Music Creator | Building Digital Experiences</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">My Work</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Contact</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <h2>About</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>I'm a full-stack developer and music creator with a passion for building interactive digital experiences. I combine technical expertise with creative thinking to develop games, applications, and audio projects.</p>
+                <p>My approach focuses on clean code, user experience, and innovative solutions. I'm constantly exploring new technologies and pushing the boundaries of what's possible.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; justify-content: center;">
+                <p style="font-weight: 700; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 1rem;">Technologies I Use</p>
+                <p style="color: #666; line-height: 2;">Python • JavaScript • Node.js • PHP • HTML • CSS • Scratch • Backend Development</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <h2>Skills & Expertise</h2>
+        <div class="skills">
+            <div class="skill-item">
+                <h3>Backend Development</h3>
+                <p>Node.js, PHP, server architecture, and database management</p>
+            </div>
+            <div class="skill-item">
+                <h3>Frontend Development</h3>
+                <p>JavaScript, HTML, CSS, and interactive user interfaces</p>
+            </div>
+            <div class="skill-item">
+                <h3>Game Development</h3>
+                <p>Interactive projects, game mechanics, and creative coding</p>
+            </div>
+            <div class="skill-item">
+                <h3>Music Creation</h3>
+                <p>Audio production, sound design, and digital composition</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <h2>Projects & Platforms</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="icon-placeholder">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M50 10 C 72 10, 90 28, 90 50 C 90 72, 72 90, 50 90 C 28 90, 10 72, 10 50 C 10 28, 28 10, 50 10 Z M 50 25 C 42 25, 35 32, 35 40 C 35 45, 38 49, 42 50 L 42 60 C 42 62, 44 64, 46 64 L 54 64 C 56 64, 58 62, 58 60 L 58 50 C 62 49, 65 45, 65 40 C 65 32, 58 25, 50 25 Z"/>
+                    </svg>
+                </div>
+                <h3>Scratch</h3>
+                <p>Interactive projects and creative coding experiments. Explore educational and entertaining programming creations.</p>
+                <a> href="https://scratch.mit.edu/users/phonix_cool/" target="_blank" class="project-link">Visit →</a>
+            </div>
+
+            <div class="project-card">
+                <div class="icon-placeholder">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M20 50 L 30 40 L 40 50 L 30 60 Z M 50 20 L 60 30 L 50 40 L 40 30 Z M 80 50 L 70 40 L 60 50 L 70 60 Z M 50 80 L 40 70 L 50 60 L 60 70 Z M 50 50 L 45 45 L 50 40 L 55 45 Z"/>
+                    </svg>
+                </div>
+                <h3>GitHub</h3>
+                <p>Open-source projects, technical implementations, and collaborative development work showcasing my code.</p>
+                <a href="https://github.com/Yxoro" target="_blank" class="project-link">View →</a>
+            </div>
+
+            <div class="project-card">
+                <div class="icon-placeholder">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M 25 30 L 50 15 L 75 30 L 75 70 C 75 80, 65 85, 50 85 C 35 85, 25 80, 25 70 Z M 50 35 L 35 45 L 35 70 L 50 75 L 65 70 L 65 45 Z"/>
+                    </svg>
+                </div>
+                <h3>Itch.io</h3>
+                <p>Games and interactive experiences. Playable demos and digital creations built with passion.</p>
+                <a href="https://phonix-cool.itch.io/" target="_blank" class="project-link">Play →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visitors Counter -->
+    <section class="section" style="border-bottom: 2px solid #000;">
+        <div style="text-align: center;">
+            <h3 style="font-size: 1.2rem; color: #666; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Visitors</h3>
+            <div id="visitor-counter" style="font-size: 3rem; font-weight: 900; color: #000; letter-spacing: -1px;">0</div>
+            <p style="color: #999; margin-top: 0.5rem; font-size: 0.9rem;">people have visited this site</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <h2>Get in Touch</h2>
+        <p style="text-align: center; color: #333; margin-bottom: 2rem; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Interested in collaborating or want to discuss your project? Feel free to reach out through any of my platforms.
+        </p>
+        <div style="text-align: center;">
+            <div class="cta-buttons">
+                <a href="https://scratch.mit.edu/users/phonix_cool/" target="_blank" class="btn btn-primary">Connect Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://scratch.mit.edu/users/phonix_cool/" target="_blank" title="Scratch">
+                <svg viewBox="0 0 100 100"><path d="M50 10 C 72 10, 90 28, 90 50 C 90 72, 72 90, 50 90 C 28 90, 10 72, 10 50 C 10 28, 28 10, 50 10 Z"/></svg>
+            </a>
+            <a href="https://github.com/Yxoro" target="_blank" title="GitHub">
+                <svg viewBox="0 0 100 100"><path d="M50 20 L 80 20 C 85 20, 90 25, 90 30 L 90 70 C 90 75, 85 80, 80 80 L 20 80 C 15 80, 10 75, 10 70 L 10 30 C 10 25, 15 20, 20 20 Z M 30 45 L 70 45 M 30 55 L 70 55"/></svg>
+            </a>
+            <a href="https://phonix-cool.itch.io/" target="_blank" title="Itch.io">
+                <svg viewBox="0 0 100 100"><path d="M50 20 L 75 35 L 75 65 L 50 80 L 25 65 L 25 35 Z M 50 40 L 60 50 L 50 60 L 40 50 Z"/></svg>
+            </a>
+        </div>
+        <div class="footer-text">
+            <p>&copy; 2025 Phonix Cool. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Visitor Counter
+        let visitors = localStorage.getItem('phonix-visitors') ? parseInt(localStorage.getItem('phonix-visitors')) : 0;
+        visitors++;
+        localStorage.setItem('phonix-visitors', visitors);
+        
+        const counterElement = document.getElementById('visitor-counter');
+        let currentCount = 0;
+        const targetCount = visitors;
+        const duration = 1500;
+        const increment = targetCount / (duration / 16);
+        
+        function animateCounter() {
+            currentCount += increment;
+            if (currentCount < targetCount) {
+                counterElement.textContent = Math.floor(currentCount);
+                requestAnimationFrame(animateCounter);
+            } else {
+                counterElement.textContent = targetCount;
+            }
+        }
+        
+        setTimeout(animateCounter, 500);
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .skill-item').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
